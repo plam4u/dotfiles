@@ -52,11 +52,19 @@ echo "Running \"qmk setup -H ~/dev/qmk_firmware\"..."
   # pip install keymapviz
 
   # compile from anywhere (no need to cd into qml_firmware folder)
-  export QMK_HOME=~/dev/qmk_firmware
+  # export QMK_HOME=~/dev/qmk_firmware
+  export QMK_HOME=/Users/plam/projects/code/plamkb/qmk_firmware
 
   # set default keyboard and keymap so that `qmk compile` and `qmk flash`
   # work without additional arguments
-  qmk config user.keymap=plam4u user.keyboard=handwired/dactyl_manuform/5x6
+  # qmk config user.keymap=plam4u user.keyboard=handwired/dactyl_manuform/5x6
+
+  qmk config user.qmk_home=/Users/plam/projects/code/plamkb/qmk_firmware
+  qmk config default.keymap=handson
+  qmk config default.keyboard=plamkb/manuform
+  qmk config user.keymap=handson
+  qmk config user.keyboard=plamkb/manuform
+  qmk config user.overlay_dir=/Users/plam/projects/code/qmk_userspace
 )
 # Getting Started
 # https://docs.qmk.fm/newbs_getting_started
