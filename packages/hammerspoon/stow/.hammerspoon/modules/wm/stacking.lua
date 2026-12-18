@@ -2388,7 +2388,9 @@ function M.moveActiveWorkspace(delta)
 		virtualScreen.workspaces[toIndex], virtualScreen.workspaces[fromIndex]
 	virtualScreen.activeWorkspace = toIndex
 	M.rebuildWindowIndex()
-	M.flashWorkspaceIndicator(screenName, toIndex)
+	if not M.flashWorkspaceIndicator(screenName, toIndex) then
+		M.render()
+	end
 	return true
 end
 

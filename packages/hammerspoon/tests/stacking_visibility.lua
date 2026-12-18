@@ -44,6 +44,24 @@ local workspace = { members = {
 s.screens = {center={frame={x=0,y=0,w=1000,h=800},activeWorkspace=1,workspaces={workspace}}}
 s.render, s.raiseActiveWorkspaces = function() end, function() end
 s.rebuildWindowIndex()
+do
+    local render, selected = s.render, s.selectedScreenName
+    local group, draws = s.screens.center, 0
+    group.workspaces[2] = {members={}}
+    s.selectedScreenName = function() return 'center' end
+    s.stacklineExpanded = true
+    s.render = function()
+        draws = draws + 1
+        assert(group.workspaces[group.activeWorkspace] == workspace)
+        assert(s.windowIndex[100].workspaceIndex == group.activeWorkspace)
+    end
+    assert(s.moveWorkspaceLater() and group.activeWorkspace == 2 and draws == 1)
+    assert(not s.moveWorkspaceLater() and draws == 1)
+    assert(s.moveWorkspaceEarlier() and group.activeWorkspace == 1 and draws == 2)
+    group.workspaces[2] = nil
+    s.stacklineExpanded = false
+    s.render, s.selectedScreenName = render, selected
+end
 s.startWindowWatcher()
 assert(subscriptions.visible and subscriptions.destroyed)
 s.layoutWorkspace('center', workspace, false)
