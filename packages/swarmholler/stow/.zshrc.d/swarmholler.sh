@@ -1,0 +1,1 @@
+alias sw=swarmholler
